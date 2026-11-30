@@ -22,12 +22,12 @@ Detalle completo de dependencias: `docs/referencia/Proyecto_III_Division_y_Depen
 **Pruebas:** 1, 2, 7, 8, 10, 11, 12, 15
 **Documentación:** `docs/p2-seguridad/`
 
-- [ ] Roles `db_admin`, `inventory_manager`, `auditor` (+ usuarios de ejemplo)
-- [ ] GRANT/REVOKE por mínimo privilegio, incluido `REVOKE EXECUTE ... FROM PUBLIC` en cada función
-- [ ] Tabla `usuario_almacen` y políticas RLS (`USING` + `WITH CHECK`)
-- [ ] Bypass de RLS autorizado para `db_admin`
-- [ ] Matriz de permisos RBAC
-- [ ] Arquitectura de RLS con evidencia de lo que ve cada rol
+- [x] Roles `db_admin`, `inventory_manager`, `auditor` (+ usuarios de ejemplo)
+- [x] GRANT/REVOKE por mínimo privilegio, incluido `REVOKE EXECUTE ... FROM PUBLIC` en cada función
+- [x] Tabla `usuario_almacen` y políticas RLS (`USING` + `WITH CHECK`)
+- [x] Bypass de RLS autorizado para `db_admin`
+- [x] Matriz de permisos RBAC
+- [x] Arquitectura de RLS con evidencia de lo que ve cada rol
 
 ## P3 – Lógica de negocio (Fases 4 y 5)
 
@@ -35,19 +35,19 @@ Detalle completo de dependencias: `docs/referencia/Proyecto_III_Division_y_Depen
 **Pruebas:** 3, 4, 5, 6, 9, 13, 14
 **Documentación:** `docs/p3-logica/`
 
-- [ ] `sp_reporte_valoracion_reabastecimiento(INT, NUMERIC)` con tabla temporal, estados Agotado/Crítico/Óptimo, costo de reposición
-- [ ] `sp_reporte_rotacion_inventario(DATE, DATE, INT)` con validación de fechas, métricas derivadas y clasificación ABC
-- [ ] `COALESCE`, manejo de excepciones, (opcional) bitácora de reportes
-- [ ] Rutina de venta (Checkout) transaccional
-- [ ] Rutina de transferencia entre almacenes transaccional
-- [ ] Documento de reportes y rutinas
+- [x] `sp_reporte_valoracion_reabastecimiento(INT, NUMERIC)` con tabla temporal, estados Agotado/Crítico/Óptimo, costo de reposición
+- [x] `sp_reporte_rotacion_inventario(DATE, DATE, INT)` con validación de fechas, métricas derivadas y clasificación ABC
+- [x] `COALESCE`, manejo de excepciones y bitácora de reportes
+- [x] Rutina de venta (Checkout) transaccional
+- [x] Rutina de transferencia entre almacenes transaccional
+- [x] Documento de reportes y rutinas
 
 ## Todos
 
-- [ ] Reunión inicial: cerrar `docs/contrato-esquema.md` (las 9 decisiones)
-- [ ] Sesión de integración (medio día): correr las 15 pruebas bajo cada rol
-- [ ] Un día antes: `npm run db:reset` desde BD limpia sin errores
-- [ ] Informe final unificado en `docs/entrega/Informe_Final.pdf` y `npm run db:build`
+- [x] Reunión inicial: cerrar `docs/contrato-esquema.md` (las 9 decisiones)
+- [x] Sesión de integración (medio día): correr las 15 pruebas bajo cada rol
+- [x] Un día antes: `npm run db:reset` desde BD limpia sin errores
+- [x] Informe final unificado en `docs/entrega/Informe_Final.pdf` (`python scripts/armar-informe.py`) y `npm run db:build`
 
 ## Dependencias clave (resumen)
 

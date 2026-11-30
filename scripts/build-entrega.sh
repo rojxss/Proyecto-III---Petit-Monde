@@ -15,9 +15,12 @@ grep -E '^\\i ' "$ROOT/database/run_all.sql" | sed 's/^\\i //' | while read -r f
 done
 cp "$ROOT/docs/entrega/Informe_Final.pdf" "$OUT/" 2>/dev/null || echo "AVISO: falta docs/entrega/Informe_Final.pdf"
 rm -f "$OUT/Proyecto3_PetitMonde.zip"
-if [ -f "$OUT/Informe_Final.pdf" ]; then
-  ( cd "$OUT" && zip -q Proyecto3_PetitMonde.zip Proyecto3_PetitMonde.sql Informe_Final.pdf )
+ARCHIVOS="Proyecto3_PetitMonde.sql"
+if [ -f "$OUT/Informe_Final.pdf" ]; then ARCHIVOS="$ARCHIVOS Informe_Final.pdf"; fi
+# En Windows (Git Bash) no viene zip, así que se usa el de Python
+if command -v zip >/dev/null 2>&1; then
+  ( cd "$OUT" && zip -q Proyecto3_PetitMonde.zip $ARCHIVOS )
 else
-  ( cd "$OUT" && zip -q Proyecto3_PetitMonde.zip Proyecto3_PetitMonde.sql )
+  ( cd "$OUT" && python -m zipfile -c Proyecto3_PetitMonde.zip $ARCHIVOS )
 fi
 echo "Listo: $OUT/Proyecto3_PetitMonde.zip"

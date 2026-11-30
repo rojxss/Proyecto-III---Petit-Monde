@@ -23,7 +23,7 @@ petit-monde-inventarios/
 │   ├── 02_datos.sql          # P1  Datos de prueba
 │   ├── 03_roles.sql          # P2  Fase 2 (crear roles)
 │   ├── 04_rls.sql            # P2  Fase 3
-│   ├── 05_reportes.sql       # P3  Fase 4
+│   ├── 05_reportes.sql       # P3  Fase 4 (+ bitácora de reportes)
 │   ├── 06_transacciones.sql  # P3  Fase 5
 │   ├── 07_permisos.sql       # P2  Fase 2 (GRANT/REVOKE)
 │   ├── 08_pruebas_seguridad.sql  # P2  pruebas 1,2,7,8,10,11,12,15
@@ -33,10 +33,11 @@ petit-monde-inventarios/
 │   ├── p1-modelo/            # Normalización, respaldos
 │   ├── p2-seguridad/         # Matriz RBAC, arquitectura RLS
 │   ├── p3-logica/            # Reportes y transacciones
-│   ├── entrega/              # Informe final (PDF)
+│   ├── entrega/              # Informe final (PDF) y resumen de las 15 pruebas
 │   └── referencia/           # Enunciado y división de trabajo (PDF)
 ├── scripts/
 │   ├── db-run.sh             # Reconstruir BD / ejecutar un archivo / abrir psql
+│   ├── armar-informe.py      # Arma docs/entrega/Informe_Final.pdf
 │   └── build-entrega.sh      # Genera el .zip de entrega
 ├── .github/pull_request_template.md
 ├── docker-compose.yml        # PostgreSQL local
@@ -67,6 +68,14 @@ bash scripts/db-run.sh 05_reportes.sql
 
 > Sin npm también sirve: `bash scripts/db-run.sh`.
 
+Sin Docker, con PostgreSQL instalado en la compu, basta con crear la base y correr el script desde la carpeta `database`:
+
+```bash
+createdb -U postgres petit_monde
+cd database
+psql -U postgres -d petit_monde -v ON_ERROR_STOP=1 -f run_all.sql
+```
+
 ## Flujo de trabajo en Git
 
 - `main`: siempre ejecutable de principio a fin (`npm run db:reset` sin errores).
@@ -86,9 +95,11 @@ bash scripts/db-run.sh 05_reportes.sql
 ## Entrega
 
 ```bash
-# poner el informe final en docs/entrega/Informe_Final.pdf
-npm run db:build            # genera entrega/Proyecto3_PetitMonde.zip (.sql + PDF)
+python scripts/armar-informe.py   # arma docs/entrega/Informe_Final.pdf (necesita: pip install markdown pypdf, y Edge o Chrome)
+npm run db:build                  # genera entrega/Proyecto3_PetitMonde.zip (.sql + PDF)
 ```
+
+El informe empieza con el documento de P1 (`docs/p1-modelo/Modelo_y_respaldos_PIII.pdf`) y le agrega la seguridad, los reportes, las transacciones y las pruebas a partir de los `.md` de cada carpeta. Si se cambia alguno de esos `.md`, se vuelve a correr el script.
 
 ## Integrantes
 
