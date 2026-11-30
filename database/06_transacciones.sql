@@ -114,6 +114,17 @@ BEGIN
     END LOOP;
 
     RETURN v_venta_id;
+EXCEPTION
+    -- Manejo de errores (el equivalente al TRY...CATCH de SQL Server).
+    -- Los errores que lanzamos nosotros con RAISE EXCEPTION ya traen un
+    -- mensaje claro, entonces se dejan pasar tal cual. Cualquier otro error
+    -- (un CHECK, una FK, el RLS, etc.) se atrapa y se explica mejor.
+    WHEN OTHERS THEN
+        IF SQLSTATE = 'P0001' THEN
+            RAISE;
+        END IF;
+        RAISE EXCEPTION 'La venta no se completó y se deshizo todo (ROLLBACK): % (código %)', SQLERRM, SQLSTATE
+            USING ERRCODE = SQLSTATE;
 END;
 $$;
 
@@ -221,5 +232,16 @@ BEGIN
     VALUES (p_producto_id, p_destino_id, 'ENTRADA', p_cantidad, v_costo, v_transferencia_id);
 
     RETURN v_transferencia_id;
+EXCEPTION
+    -- Manejo de errores (el equivalente al TRY...CATCH de SQL Server).
+    -- Los errores que lanzamos nosotros con RAISE EXCEPTION ya traen un
+    -- mensaje claro, entonces se dejan pasar tal cual. Cualquier otro error
+    -- (un CHECK, una FK, el RLS, etc.) se atrapa y se explica mejor.
+    WHEN OTHERS THEN
+        IF SQLSTATE = 'P0001' THEN
+            RAISE;
+        END IF;
+        RAISE EXCEPTION 'La transferencia no se completó y se deshizo todo (ROLLBACK): % (código %)', SQLERRM, SQLSTATE
+            USING ERRCODE = SQLSTATE;
 END;
 $$;
