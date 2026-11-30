@@ -92,8 +92,10 @@ RESET ROLE;
 -- Objetivo: Venta de 2 unidades en su almacén -> COMMIT, movimiento SALIDA
 -- ---------------------------------------------------------------------
 DO $$ BEGIN RAISE NOTICE '>>> PRUEBA 9: Venta de 2 unidades en su almacén -> COMMIT, movimiento SALIDA'; END $$;
--- El gestor tiene asignada la Bodega Norte (almacén 2); vende 2 mousepads
-SET ROLE inventory_manager;
+-- gestor_norte es un usuario con el rol inventory_manager y tiene asignada
+-- la Bodega Norte (almacén 2) en usuario_almacen; vende 2 mousepads.
+-- Se usa el usuario y no el rol de grupo porque el RLS filtra por usuario.
+SET ROLE gestor_norte;
 
 SELECT cantidad AS mousepads_antes FROM stock_almacen WHERE almacen_id = 2 AND producto_id = 5;
 
@@ -118,6 +120,11 @@ DO $$ BEGIN RAISE NOTICE '>>> PRUEBA 13: Ejecutar sp_reporte_rotacion_inventario
 SET ROLE auditor;
 -- Primer trimestre de 2026, categoría Electrónica (incluye monitores y periféricos)
 SELECT * FROM sp_reporte_rotacion_inventario('2026-01-01', '2026-03-31', 2);
+-- La corrida queda anotada en la bitácora de reportes (el auditor la puede leer)
+SELECT reporte, parametros, filas, usuario
+FROM bitacora_reportes
+ORDER BY bitacora_id DESC
+LIMIT 1;
 RESET ROLE;
 
 -- ---------------------------------------------------------------------
