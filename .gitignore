@@ -6,7 +6,7 @@
 node_modules/
 
 # Salidas generadas
-entrega/
+/entrega/
 *.zip
 *.log
 
