@@ -10,7 +10,7 @@ SET search_path = inventario, public;
 -- PRUEBA 1 | Rol: db_admin
 -- Objetivo: Control total sobre estructura, usuarios y rutinas gerenciales
 -- ---------------------------------------------------------------------
-do $$ begin raise notice '>>> prueba 1: db_admin tiene control total sobre estructura, usuarios y rutinas gerenciales'; end $$;
+do $$ begin raise notice '>>> PRUEBA 1: db_admin tiene control total sobre estructura, usuarios y rutinas gerenciales'; end $$;
 set role db_admin;
 do $$
 declare
@@ -66,7 +66,7 @@ reset role;
 -- PRUEBA 2 | Rol: inventory_manager
 -- Objetivo: Intentar crear un rol / modificar DDL -> permission denied to create role
 -- ---------------------------------------------------------------------
-do $$ begin raise notice '>>> prueba 2: inventory_manager intenta create role y ddl -> permission denied'; end $$;
+do $$ begin raise notice '>>> PRUEBA 2: inventory_manager intenta create role y ddl -> permission denied'; end $$;
 set role inventory_manager;
 do $$
 begin
@@ -101,7 +101,7 @@ reset role;
 -- PRUEBA 7 | Rol: inventory_manager
 -- Objetivo: RLS filtra existencias a la sucursal asignada (Almacén 2)
 -- ---------------------------------------------------------------------
-do $$ begin raise notice '>>> prueba 7: rls filtra existencias al almacén 2 para gestor_norte (inventory_manager)'; end $$;
+do $$ begin raise notice '>>> PRUEBA 7: rls filtra existencias al almacén 2 para gestor_norte (inventory_manager)'; end $$;
 set role gestor_norte;
 select current_user as usuario, almacen_id, count(*) as productos_visibles, sum(cantidad) as unidades
   from stock_almacen group by almacen_id order by almacen_id;
@@ -123,7 +123,7 @@ select 'tabla global' as vista, almacen_id, count(*) as productos from stock_alm
 -- PRUEBA 8 | Rol: inventory_manager
 -- Objetivo: No ve ni modifica registros de otra bodega (Almacén 1)
 -- ---------------------------------------------------------------------
-do $$ begin raise notice '>>> prueba 8: gestor_norte (almacén 2) intenta ver y modificar registros del almacén 1'; end $$;
+do $$ begin raise notice '>>> PRUEBA 8: gestor_norte (almacén 2) intenta ver y modificar registros del almacén 1'; end $$;
 set role gestor_norte;
 do $$
 declare n bigint;
@@ -171,7 +171,7 @@ end $$;
 -- PRUEBA 10 | Rol: inventory_manager (sin permiso analítico)
 -- Objetivo: No puede ejecutar sp_reporte_valoracion_reabastecimiento
 -- ---------------------------------------------------------------------
-do $$ begin raise notice '>>> prueba 10: operador_demo intenta ejecutar sp_reporte_valoracion_reabastecimiento(1, 10.0)'; end $$;
+do $$ begin raise notice '>>> PRUEBA 10: operador_demo intenta ejecutar sp_reporte_valoracion_reabastecimiento(1, 10.0)'; end $$;
 set role operador_demo;
 do $$
 begin
@@ -192,7 +192,7 @@ reset role;
 -- PRUEBA 11 | Rol: auditor
 -- Objetivo: INSERT en productos -> permission denied for table productos
 -- ---------------------------------------------------------------------
-do $$ begin raise notice '>>> prueba 11: auditor_demo intenta insert en productos -> permission denied'; end $$;
+do $$ begin raise notice '>>> PRUEBA 11: auditor_demo intenta insert en productos -> permission denied'; end $$;
 set role auditor_demo;
 do $$
 begin
@@ -225,7 +225,7 @@ reset role;
 -- PRUEBA 12 | Rol: auditor
 -- Objetivo: SELECT sobre movimientos de inventario funciona
 -- ---------------------------------------------------------------------
-do $$ begin raise notice '>>> prueba 12: auditor_demo consulta movimientos_inventario (lectura global autorizada)'; end $$;
+do $$ begin raise notice '>>> PRUEBA 12: auditor_demo consulta movimientos_inventario (lectura global autorizada)'; end $$;
 set role auditor_demo;
 select current_user as usuario, almacen_id, tipo, count(*) as movimientos, sum(cantidad) as unidades
   from movimientos_inventario group by almacen_id, tipo order by almacen_id, tipo;
@@ -235,7 +235,7 @@ reset role;
 -- PRUEBA 15 | Rol: auditor
 -- Objetivo: No puede ejecutar venta ni transferencia
 -- ---------------------------------------------------------------------
-do $$ begin raise notice '>>> prueba 15: auditor_demo intenta ejecutar venta y transferencia -> permission denied'; end $$;
+do $$ begin raise notice '>>> PRUEBA 15: auditor_demo intenta ejecutar venta y transferencia -> permission denied'; end $$;
 set role auditor_demo;
 do $$
 declare
