@@ -49,8 +49,8 @@ grant insert on ventas, detalle_venta, transferencias, movimientos_inventario to
 
 grant update (estado, fecha_recepcion) on transferencias to inventory_manager;
 
--- auditor: solo lectura
-grant select on categorias, proveedores, almacenes, productos, stock_almacen, ventas, detalle_venta, transferencias, movimientos_inventario
+-- auditor: solo lectura (también de la bitácora de reportes, para fiscalizar quién corrió qué)
+grant select on categorias, proveedores, almacenes, productos, stock_almacen, ventas, detalle_venta, transferencias, movimientos_inventario, bitacora_reportes
 to auditor;
 
 -- operador: empleado operativo 
@@ -68,7 +68,10 @@ begin
         ('sp_reporte_rotacion_inventario', 'inventory_manager'),
         ('sp_reporte_rotacion_inventario', 'auditor'),
         ('sp_procesar_venta', 'inventory_manager'),
-        ('sp_transferir_inventario', 'inventory_manager')
+        ('sp_transferir_inventario', 'inventory_manager'),
+        -- la usan los reportes por dentro para anotar en la bitácora
+        ('sp_registrar_bitacora_reporte', 'inventory_manager'),
+        ('sp_registrar_bitacora_reporte', 'auditor')
     ) as t (rutina, rol)
     loop
         hallada := false;
